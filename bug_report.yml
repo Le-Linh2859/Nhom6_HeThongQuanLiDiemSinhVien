@@ -1,0 +1,48 @@
+name: Báo cáo lỗi
+description: Ghi nhận lỗi phát hiện trong hệ thống
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ nghiêm trọng
+      options:
+        - "Mức 1: Critical/Blocker"
+        - "Mức 2: Major"
+        - "Mức 3: Minor"
+        - "Mức 4: Cosmetic/Suggestion"
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Chức năng / màn hình bị lỗi
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Vào trang...
+        2. Bấm nút...
+        3. Thấy lỗi...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Ảnh chụp / log (nếu có)
